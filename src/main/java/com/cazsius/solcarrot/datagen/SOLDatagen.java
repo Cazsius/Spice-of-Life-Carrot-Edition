@@ -1,9 +1,7 @@
 package com.cazsius.solcarrot.datagen;
 
-import com.cazsius.solcarrot.SOLCarrot;
 import com.cazsius.solcarrot.item.SOLCarrotItems;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -11,19 +9,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import java.util.Set;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 @EventBusSubscriber
 public class SOLDatagen {
-
 	@SubscribeEvent
-	public static void gatherData(GatherDataEvent.Client event) {
-		event.createReloadableRegistryObjects(
-				new RegistrySetBuilder()
-						.add(RecipeProvider.asBootstrap(SOLRecipeProvider::new)),
-				Set.of(SOLCarrot.MOD_ID));
+	static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
+		event.recipe(SOLRecipeProvider::new);
 	}
 
 	public static class SOLRecipeProvider extends RecipeProvider {
@@ -31,7 +23,6 @@ public class SOLDatagen {
 		public SOLRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
 			super(recipeOutput, advancementOutput);
 		}
-
 
 		@Override
 		protected void buildRecipes() {

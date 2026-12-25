@@ -3,8 +3,8 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.147'
-    id 'net.darkhax.curseforgegradle' version '1.3.33'
+    id 'net.neoforged.moddev' version '2.0.151'
+    id 'net.darkhax.curseforgegradle' version '1.3.37'
 }
 
 def full_mod_version = "${mc_version}-${mod_version}"

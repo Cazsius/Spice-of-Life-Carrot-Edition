@@ -1,7 +1,7 @@
 package com.cazsius.solcarrot.client.gui.elements;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 import java.awt.*;
 
@@ -27,7 +27,7 @@ public class UIImage extends UIElement {
 		int imageHeight = data.partOfTexture.height;
 
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				data.textureLocation,
 				frame.x + (int) Math.floor((frame.width - imageWidth) / 2d),
 				frame.y + (int) Math.floor((frame.height - imageHeight) / 2d),

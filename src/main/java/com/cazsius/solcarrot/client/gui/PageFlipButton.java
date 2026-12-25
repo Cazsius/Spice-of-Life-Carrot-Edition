@@ -2,8 +2,8 @@ package com.cazsius.solcarrot.client.gui;
 
 import com.cazsius.solcarrot.SOLCarrot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.CommonComponents;
@@ -31,7 +31,7 @@ final class PageFlipButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		if (!visible) return;
 
 		int textureX = 0;
@@ -44,7 +44,7 @@ final class PageFlipButton extends Button {
 			textureY += height;
 		}
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), textureX, textureY, width, height, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, getX(), getY(), textureX, textureY, width, height, 256, 256);
 	}
 
 	public void updateState() {
@@ -53,7 +53,7 @@ final class PageFlipButton extends Button {
 
 	@Override
 	public void playDownSound(SoundManager soundManager) {
-		soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+		soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 	}
 
 	enum Direction {

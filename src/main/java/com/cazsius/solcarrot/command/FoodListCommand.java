@@ -9,6 +9,7 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -34,7 +35,7 @@ public final class FoodListCommand {
 						.then(withPlayerArgumentOrSender(literal("size"), FoodListCommand::showFoodListSize))
 						.then(withPlayerArgumentOrSender(literal("sync"), FoodListCommand::syncFoodList))
 						.then(withPlayerArgumentOrSender(literal("clear"), FoodListCommand::clearFoodList)
-								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+								.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
 		);
 	}
 
@@ -97,7 +98,7 @@ public final class FoodListCommand {
 	}
 
 	static boolean isTargetingSelf(CommandContext<CommandSourceStack> context, Player target) {
-		return target.is(Objects.requireNonNull(context.getSource().getEntity()));
+		return target == Objects.requireNonNull(context.getSource().getEntity());
 	}
 
 	static MutableComponent localizedComponent(String path, Object... args) {
